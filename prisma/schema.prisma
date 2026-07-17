@@ -1,0 +1,142 @@
+// Prisma schema — QuizLive
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  name         String
+  role         String   @default("PARTICIPANT")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  quizzes       Quiz[]
+  hostedSessions QuizSession[] @relation("HostSessions")
+  participants  Participant[]
+
+  @@map("users")
+}
+
+model Quiz {
+  id                    String   @id @default(uuid())
+  creatorId             String   @map("creator_id")
+  title                 String
+  description           String?
+  category              String?
+  defaultTimePerQuestion Int     @default(30) @map("default_time_per_question")
+  status                String   @default("DRAFT")
+  createdAt             DateTime @default(now()) @map("created_at")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+
+  creator  User          @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  questions Question[]
+  sessions QuizSession[]
+
+  @@map("quizzes")
+}
+
+model Question {
+  id          String  @id @default(uuid())
+  quizId      String  @map("quiz_id")
+  orderIndex  Int     @map("order_index")
+  type        String
+  contentType String  @default("TEXT") @map("content_type")
+  text        String?
+  imageUrl    String? @map("image_url")
+  points      Int     @default(100)
+  timeLimitSec Int    @default(30) @map("time_limit_sec")
+
+  quiz          Quiz           @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  answerOptions AnswerOption[]
+  sessionQuestions SessionQuestion[]
+
+  @@index([quizId, orderIndex])
+  @@map("questions")
+}
+
+model AnswerOption {
+  id         String  @id @default(uuid())
+  questionId String  @map("question_id")
+  orderIndex Int     @map("order_index")
+  text       String
+  isCorrect  Boolean @default(false) @map("is_correct")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@map("answer_options")
+}
+
+model QuizSession {
+  id                   String    @id @default(uuid())
+  quizId               String    @map("quiz_id")
+  hostId               String    @map("host_id")
+  roomCode             String    @unique @map("room_code")
+  status               String    @default("WAITING")
+  currentQuestionIndex Int       @default(-1) @map("current_question_index")
+  startedAt            DateTime? @map("started_at")
+  finishedAt           DateTime? @map("finished_at")
+  createdAt            DateTime  @default(now()) @map("created_at")
+
+  quiz         Quiz              @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  host         User              @relation("HostSessions", fields: [hostId], references: [id])
+  participants Participant[]
+  sessionQuestions SessionQuestion[]
+
+  @@index([quizId, status])
+  @@map("quiz_sessions")
+}
+
+model Participant {
+  id          String   @id @default(uuid())
+  sessionId   String   @map("session_id")
+  userId      String?  @map("user_id")
+  displayName String   @map("display_name")
+  totalScore  Int      @default(0) @map("total_score")
+  joinedAt    DateTime @default(now()) @map("joined_at")
+
+  session    QuizSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user       User?        @relation(fields: [userId], references: [id])
+  userAnswers UserAnswer[]
+
+  @@index([sessionId])
+  @@map("participants")
+}
+
+model SessionQuestion {
+  id             String    @id @default(uuid())
+  sessionId      String    @map("session_id")
+  questionId     String    @map("question_id")
+  questionIndex  Int       @map("question_index")
+  shownAt        DateTime? @map("shown_at")
+  closedAt       DateTime? @map("closed_at")
+
+  session     QuizSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  question    Question     @relation(fields: [questionId], references: [id])
+  userAnswers UserAnswer[]
+
+  @@unique([sessionId, questionIndex])
+  @@map("session_questions")
+}
+
+model UserAnswer {
+  id                 String   @id @default(uuid())
+  participantId      String   @map("participant_id")
+  sessionQuestionId  String   @map("session_question_id")
+  selectedOptionIds  String   @map("selected_option_ids")
+  isCorrect          Boolean  @default(false) @map("is_correct")
+  pointsEarned       Int      @default(0) @map("points_earned")
+  answeredAt         DateTime @default(now()) @map("answered_at")
+
+  participant     Participant     @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  sessionQuestion SessionQuestion @relation(fields: [sessionQuestionId], references: [id], onDelete: Cascade)
+
+  @@unique([participantId, sessionQuestionId])
+  @@map("user_answers")
+}

@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" font-family="Consolas, monospace">
+  <rect width="700" height="380" fill="#1e293b" rx="8"/>
+  <text x="20" y="28" fill="#94a3b8" font-size="12">quiz website/</text>
+  <text x="20" y="52" fill="#e2e8f0" font-size="12">design/prototype/index.html</text>
+  <text x="20" y="72" fill="#a5b4fc" font-size="12">docs/ - dokumentacija</text>
+  <text x="20" y="92" fill="#e2e8f0" font-size="12">prisma/schema.prisma</text>
+  <text x="20" y="112" fill="#86efac" font-size="12">server/ - Express + Socket.IO</text>
+  <text x="20" y="132" fill="#fcd34d" font-size="12">src/app/ - Next.js</text>
+</svg>

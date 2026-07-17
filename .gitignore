@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env
+*.db
+*.db-journal
+
+# Word (отчёт храните локально или загружайте отдельно)
+~$*
+docs/*.docx

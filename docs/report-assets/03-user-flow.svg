@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" font-family="Arial, sans-serif">
+  <rect width="900" height="180" fill="#f8fafc"/>
+  <text x="450" y="24" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">User Flow: Participant joins quiz</text>
+  <rect x="20" y="55" width="90" height="40" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="65" y="80" text-anchor="middle" font-size="11">Home</text>
+  <rect x="140" y="55" width="100" height="40" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="190" y="80" text-anchor="middle" font-size="11">Enter code</text>
+  <rect x="270" y="55" width="80" height="40" rx="8" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="310" y="80" text-anchor="middle" font-size="11">Valid?</text>
+  <rect x="380" y="55" width="100" height="40" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="430" y="80" text-anchor="middle" font-size="11">Waiting</text>
+  <rect x="510" y="55" width="90" height="40" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="555" y="80" text-anchor="middle" font-size="11">Question</text>
+  <rect x="630" y="55" width="90" height="40" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="675" y="80" text-anchor="middle" font-size="11">Answer</text>
+  <rect x="750" y="55" width="100" height="40" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="800" y="80" text-anchor="middle" font-size="11">Leaderboard</text>
+  <line x1="110" y1="75" x2="140" y2="75" stroke="#475569"/>
+  <line x1="240" y1="75" x2="270" y2="75" stroke="#475569"/>
+  <line x1="350" y1="75" x2="380" y2="75" stroke="#475569"/>
+  <line x1="480" y1="75" x2="510" y2="75" stroke="#475569"/>
+  <line x1="600" y1="75" x2="630" y2="75" stroke="#475569"/>
+  <line x1="720" y1="75" x2="750" y2="75" stroke="#475569"/>
+  <path d="M310 95 L310 120 L190 120 L190 95" fill="none" stroke="#ef4444"/>
+  <text x="250" y="140" text-anchor="middle" font-size="10" fill="#ef4444">no: retry</text>
+  <text x="450" y="165" text-anchor="middle" font-size="10" fill="#64748b">Implemented: src/app/play/[roomCode]/</text>
+</svg>
